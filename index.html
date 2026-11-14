@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121719">
+  <title>First Echo · One More Loop</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div class="wordmark"><span class="mark" aria-hidden="true"></span>One More Loop</div>
+      <button class="restart" type="button" data-action="restart">
+        <span class="reset-icon" aria-hidden="true"></span>Restart Level
+      </button>
+    </header>
+
+    <section aria-labelledby="room-title">
+      <div class="room-head">
+        <h1 id="room-title"></h1>
+        <dl class="stats">
+          <div><dt>Turn</dt><dd id="turn">00</dd></div>
+          <div><dt>Ghosts</dt><dd id="ghost-count">0/2</dd></div>
+        </dl>
+      </div>
+
+      <div class="chamber">
+        <div class="board" id="board" role="img" aria-label="First Echo puzzle board"></div>
+        <div class="chamber-status">
+          <span class="door-status"><span class="indicator" aria-hidden="true"></span><span id="door-state">Door closed</span></span>
+          <span id="plate-state">Plate empty</span>
+        </div>
+      </div>
+
+      <div class="instruction">
+        <span class="hint-icon" aria-hidden="true">?</span>
+        <p id="hint"></p>
+      </div>
+
+      <div class="controls" id="controls" role="group" aria-label="Game controls">
+        <div class="movement">
+          <p class="move-help"><strong>Move</strong><span>Use the arrow keys or tap below.</span></p>
+          <div class="arrows" role="group" aria-label="Direction pad">
+            <button class="key up" type="button" data-action="up" aria-label="Move up" aria-keyshortcuts="ArrowUp"><span aria-hidden="true"></span></button>
+            <button class="key left" type="button" data-action="left" aria-label="Move left" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true"></span></button>
+            <button class="key down" type="button" data-action="down" aria-label="Move down" aria-keyshortcuts="ArrowDown"><span aria-hidden="true"></span></button>
+            <button class="key right" type="button" data-action="right" aria-label="Move right" aria-keyshortcuts="ArrowRight"><span aria-hidden="true"></span></button>
+          </div>
+        </div>
+        <div class="actions">
+          <div>
+            <button class="loop" type="button" data-action="loop" aria-keyshortcuts="R" aria-describedby="loop-help">Start Loop <kbd aria-hidden="true">R</kbd></button>
+            <p id="loop-help">Return to spawn. A ghost replays your moves.</p>
+          </div>
+          <div>
+            <button class="wait" type="button" data-action="wait" aria-keyshortcuts="Space" aria-describedby="wait-help">Wait <kbd aria-hidden="true">Space</kbd></button>
+            <p id="wait-help">Stay put for one turn.</p>
+          </div>
+        </div>
+      </div>
+
+      <section id="completion" class="completion" aria-labelledby="completion-title" hidden>
+        <div><h2 id="completion-title" tabindex="-1">First Echo complete</h2><p>You reached the exit.</p></div>
+        <button class="loop" type="button" data-action="restart">Play Again</button>
+      </section>
+      <p id="feedback" class="feedback" role="status"></p>
+
+      <ul class="legend" aria-label="Board legend">
+        <li><span class="legend-player" aria-hidden="true"></span>You</li>
+        <li><span class="legend-ghost" aria-hidden="true"></span>Ghost</li>
+        <li><span class="legend-plate" aria-hidden="true"></span>Plate</li>
+        <li><span class="legend-door" aria-hidden="true"></span>Door</li>
+        <li><span class="legend-exit" aria-hidden="true"></span>Exit</li>
+      </ul>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-14T10:50:00.556Z",
+        "reason": "The remaining stripes draw the door bars and the matching legend symbol in CSS."
+      }
+    ]
+  }
+}
