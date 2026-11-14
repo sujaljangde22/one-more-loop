@@ -12,7 +12,7 @@ export function createState(level) {
 }
 
 export function sameTile(a, b) {
-  return a.row === b.row && a.col === b.col;
+  return !!a && !!b && a.row === b.row && a.col === b.col;
 }
 
 export function getPlayer(state) {
@@ -24,9 +24,9 @@ export function getGhosts(state) {
 }
 
 export function getBoardState(level, state) {
-  const occupants = [getPlayer(state), ...getGhosts(state)];
+  const occupants = [getPlayer(state), ...getGhosts(state)].filter(Boolean);
   const isPressed = plate => occupants.some(position => sameTile(position, plate));
-  const openDoors = level.doors.filter(door => door.plates.every(isPressed));
+  const openDoors = (level.doors || []).filter(door => door.plates.every(isPressed));
   return { isPressed, openDoors };
 }
 

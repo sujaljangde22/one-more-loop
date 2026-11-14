@@ -29,9 +29,19 @@ One More Loop is a short top-down browser puzzle game. Each time you start a new
 
 `#` wall · `.` floor · `S` spawn · `P` plate · `D` door controlled by that plate · `E` exit
 
-**On-screen hint.** Stand on the plate and start a new loop. Your ghost will repeat your steps.
+**On-screen hint.** The green exit is behind the door. Stand on the amber plate and start a loop so your ghost can hold the door open.
 
 **Winning sequence.** Right ×2, R, Down ×2, Right ×6. The ghost reaches the plate on turn 2 of the second loop. The player enters the door on turn 5 and reaches the exit on turn 8. With no recorded ghost, Down ×2, Right ×3 leaves the player immediately before the closed door.
+
+## Later rooms
+
+The sequences below are for playtesting. Each one starts from a fresh room.
+
+| Room | Winning sequence |
+| --- | --- |
+| The Crossing | Right ×5, R, Down ×2, Right, Wait, Right ×5. The ghost reaches the plate on turn 4. The player enters the door on turn 5 as it closes and can step out on turn 6. |
+| Two Echoes | Up ×2, Right ×3, R, Down ×2, Right ×2, R, Right ×7. The second plate powers up on turn 4 and the first on turn 5. |
+| The Last Door | Down ×2, Right, R, Up ×2, Wait ×2, Right ×3, R, Right ×4, Wait, Right ×4. The lower ghost holds its plate from turn 3. The upper ghost powers the first door on turn 5 and the second on turn 7. |
 
 ## Game rules
 
@@ -60,6 +70,10 @@ Keyboard / touch → dispatch action → game engine → next state → render b
 | `main.mjs` | Maps input to actions, renders state, moves between rooms, and triggers audio from state changes. |
 
 The engine state holds `turn`, `path`, `ghostPaths`, and `won`. The current player tile is the last item in `path`. Ghost positions come from `ghostPaths` and `turn`. Derive plate occupancy and door state from those positions so the engine and UI use the same rules. Timers and animation callbacks never drive a turn.
+
+The board previews ghost destinations with dashed outlines. The status beneath it reports any door changes that would occur if the player waits. Both previews use a hypothetical Wait through `applyAction`. Undo restores the snapshot before the last turn or Start Loop. Restart Level and room changes clear the undo history.
+
+Room instructions begin with a goal. Show Hint reveals the room's mechanic, and Suggest a Move checks the current turn and recordings before giving a next step. Completed rooms are stored in the browser. Continue starts the next unfinished room and Replay opens a completed room from its starting tile.
 
 ## Visual and interaction target
 
